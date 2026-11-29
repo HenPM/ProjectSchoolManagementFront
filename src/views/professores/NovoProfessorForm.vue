@@ -43,19 +43,44 @@ export default {
   },
   
   methods: {
+    async carregarProfessor() {
+      const id = this.$route.query.id;
+      if (id) {
+        try {
+          this.carregando = true;
+          const response = await api.get(`/teachers/${id}`);
+          this.aluno = {
+            ...response.data,
+           
+          };
+        } catch (error) {
+          console.error("Erro ao carregar o professor:", error);
+          alert("Não foi possível carregar os dados do professor.");
+        } finally {
+          this.carregando = false;
+        }
+      } else {
+        alert("ID do professor não fornecido.");
+        this.voltar();
+      }
+    },
+
+   
 
     async salvarProfessor() {
       try {
-        await api.post("/teachers", this.teacher);
-        alert("Professor cadastrado com sucesso!");
+        const teacherAtualizado = {
+          ...this.teacher,
+         
+        };
+        
+          await api.post(`/teachers`, teacherAtualizado); // Adiciona o id na URL
+          alert("Aluno atualizado com sucesso!");
+       
         this.voltar();
       } catch (error) {
-        console.error("Erro ao salvar professor:", error.response || error);
-        if (error.response) {
-          alert(`Erro: ${error.response.data.message || "Falha no cadastro"}`);
-        } else {
-          alert("Erro desconhecido ao salvar professor.");
-        }
+        console.error("Erro ao salvar aluno:", error);
+        alert("Erro ao salvar aluno.");
       }
     },
 
@@ -64,7 +89,10 @@ export default {
     },
   },
 
-
+  mounted() {
+   
+   
+  },
 };
 </script>
 

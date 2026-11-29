@@ -17,9 +17,6 @@
         </button>
         <div class="collapse navbar-collapse" id="navbarNav">
           <ul class="navbar-nav">
-           <li class="nav-item">
-              <router-link to="/" class="nav-link">Home</router-link>
-            </li>
             <li class="nav-item">
               <router-link to="/alunos" class="nav-link">Alunos</router-link>
             </li>

@@ -65,15 +65,14 @@ export default {
       this.$router.push({ path: `/professores/editar`, query: { id: professor.id } });
     },
    
-    async excluirProfessor(id) {
-      console.log(id);
-      if (confirm('Deseja realmente excluir este professor ?')) {
+     async excluirProfessor(id) {
+      if (confirm('Deseja realmente excluir este aluno?')) {
         try {
           await api.delete(`/teachers/${id}`);
           alert('Professor excluído com sucesso!');
-         
+          this.carregarProfessor(this.paginaAtual); // Recarregar a página atual
         } catch (error) {
-          console.error('Erro ao excluir professor:', error);
+          console.error('Erro ao excluir Professor:', error);
         }
       }
     },

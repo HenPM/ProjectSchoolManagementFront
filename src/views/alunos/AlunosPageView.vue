@@ -14,12 +14,12 @@
         </tr>
       </thead>
       <tbody>
-        <tr v-for="aluno in alunos" :key="aluno.id" >
+        <tr v-for="aluno in alunos" :key="aluno.id">
           <td>{{ aluno.nome }}</td>
           <td>{{ aluno.email }}</td>
           <td>{{ aluno.cpf }}</td>
-          <td>{{ aluno.endereco  }}</td>
-           <td>{{aluno.curso.nome }}</td>
+          <td>{{ aluno.endereco }}</td>
+           <td>{{aluno.curso.nome}}</td>
           <td>
             <button class="btn btn-warning" @click="editarAluno(aluno)">Editar</button>
             <button class="btn btn-danger" @click="excluirAluno(aluno.id)">Excluir</button>
@@ -71,7 +71,7 @@ export default {
         const response = await api.get(`/alunos?page=${pagina}&size=10&sort=nome,asc`);
         console.log(response);
         this.alunos = response.data._embedded.alunoDtoList;
-        this.alunos.curso = response.data._embedded.cursoDtoList
+        this.aluno = response.data._embedded.cursoDtoList
         this.paginaAtual = response.data.page.number; // Página atual
         this.totalPaginas = response.data.page.totalPages; // Total de páginas
       } catch (error) {
