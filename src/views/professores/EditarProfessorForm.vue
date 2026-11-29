@@ -92,11 +92,11 @@ export default {
          
         };
         await api.put(`/teachers`, teacherAtualizado);
-        alert("Aluno atualizado com sucesso!");
+        alert("Professor atualizado com sucesso!");
         this.voltar();
       } catch (error) {
-        console.error("Erro ao salvar aluno:", error);
-        alert("Erro ao salvar aluno.");
+        console.error("Erro ao salvar Professor:", error);
+        alert("Erro ao salvar professor.");
       }
     },
   

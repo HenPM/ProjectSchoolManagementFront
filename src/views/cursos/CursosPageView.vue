@@ -1,6 +1,7 @@
 <template>
   <div class="container">
     <h2>Lista de Cursos</h2>
+     <br/>
     <table class="table">
       <thead>
         <tr>

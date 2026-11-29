@@ -54,7 +54,7 @@ export default {
         console.log(response);
         this.professores = response.data._embedded.teacherDtoList;
       } catch (error) {
-        console.error('Erro ao carregar alunos:', error);
+        console.error('Erro ao carregar professores:', error);
       }
     },
    

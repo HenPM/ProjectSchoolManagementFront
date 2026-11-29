@@ -1,6 +1,7 @@
 <template>
   <div class="container">
     <h2>Lista de Alunos</h2>
+    <br/>
     <table class="table">
       <thead>
         <tr>
@@ -60,6 +61,9 @@ export default {
       paginaAtual: 0,
       totalPaginas: 1, // Inicializado com 1 para evitar problemas antes do carregamento
     };
+  },
+ console.log(alunos);
+  
   },
   methods: {
     async carregarAlunos(pagina = 0) {

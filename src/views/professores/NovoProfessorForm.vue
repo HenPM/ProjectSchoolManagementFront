@@ -16,7 +16,7 @@
       </div>
       <div class="mb-3">
         <label for="telefone" class="form-label">Endereço</label>
-        <input v-model="teacher.telefone" type="text" class="form-control" id="telefone" />
+        <input v-model="teacher.telefone" type="number" class="form-control" id="telefone" />
       </div>
     
       <button type="submit" class="btn btn-primary">Salvar</button>
